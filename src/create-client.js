@@ -47,7 +47,7 @@ function queueRemoval() {
 
   removalFrame = setTimeout(() => {
     clear();
-  }, 120_000);
+  }, ${options.selector ? '120_000' : '50'});
 }
 
 const update = () => {
@@ -81,8 +81,8 @@ import.meta.hot.on('loading', (data) => {
 });
 
 import.meta.hot.on('loaded', (data) => {
-  console.log('loaded', data);
   loading.delete(data);
+  console.log('loaded', data, loading);
   checkLoaded();
 });
 `;
